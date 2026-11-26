@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E5-VS · 抗猴痘病毒 E5 靶点虚拟筛选与评估平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">E5</div>
+  <div class="brand">E5-VS 虚拟筛选平台<small>抗猴痘病毒 E5 靶点 · 候选药物虚拟筛选与评估</small></div>
+  <span class="badge">v0.8 文献校订版</span>
+  <div class="spacer"></div>
+  <div class="meta">济南大学化学化工学院 · 数据：RCSB PDB / PubChem / 本机 RDKit + PyMOL · 5 篇核心文献逐条校订</div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="nav-title">平台导航</div>
+    <div class="nav-item active" data-page="overview"><span class="ico">◧</span>平台总览</div>
+    <div class="nav-item" data-page="structures"><span class="ico">⬡</span>结构库</div>
+    <div class="nav-item" data-page="ligands"><span class="ico">⚗</span>配体库</div>
+    <div class="nav-item" data-page="forcefields"><span class="ico">⛓</span>力场库</div>
+    <div class="nav-item" data-page="docking"><span class="ico">◎</span>对接粗筛</div>
+    <div class="nav-item" data-page="mechanism"><span class="ico">◉</span>机制分析</div>
+    <div class="nav-item" data-page="tasks"><span class="ico">▤</span>任务中心</div>
+    <div class="nav-title">关于</div>
+    <div class="nav-item" data-page="evidence"><span class="ico">▣</span>文献证据</div>
+    <div class="nav-item" data-page="about"><span class="ico">ⓘ</span>数据与说明</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ============ 平台总览 ============ -->
+    <section class="page active" id="page-overview">
+      <div class="page-head">
+        <h1>平台总览</h1>
+        <p>E5 引物解旋酶的结构基础药物筛选工作流：结构准备 → 配体准备 → 批量对接 → 动力学精算 → 结合机制分析 → 结果归档。本版本已接入<strong>本地计算的真实分子描述符</strong>与<strong>PyMOL 渲染的结构图</strong>；对接打分和 MM/PBSA 结果仍需 GROMACS / 对接软件实跑后回填。</p>
+      </div>
+      <div class="notice">v0.8 校订：全部结论回溯到 5 篇核心文献（Sci Adv 2024、Cell Discov 2024、Nat Commun 2025、Nature 2026、Life 2025）。新增 5 个结构条目（含 8XJ7 自抑制态、8XJ8 截短激活态、9NSP 复制体），补入文献命中的 chebulic acid，并订正 2 处 PubChem 名称错配。v0.7 存根保留在桌面 <span class="mono">E5-VS-Platform_v0.7_stub/</span>。</div>
+      <div class="grid g5">
+        <div class="card stat"><div class="value">20</div><div class="label">E5 / D5 / 复制体公开结构</div></div>
+        <div class="card stat"><div class="value">11</div><div class="label">天然产物配体（含 RDKit 描述符）</div></div>
+        <div class="card stat"><div class="value">3</div><div class="label">本机 PyMOL 渲染结构图</div></div>
+        <div class="card stat"><div class="value">8</div><div class="label">3D 可交互蛋白形态（全原子）</div></div>
+        <div class="card stat"><div class="value">10</div><div class="label">已入库力场（2 粗粒化 + 8 全原子）</div></div>
+      </div>
+
+      <h3 style="margin:26px 0 12px">六模块流水线</h3>
+      <div class="pipeline">
+        <div class="pipe-step"><span class="n">01</span><h4>结构库</h4><p>20 个公开结构，覆盖 apo / 自抑制 / 双六聚体 / 复制体</p></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step"><span class="n">02</span><h4>配体库</h4><p>11 个天然产物，PubChem 溯源 + RDKit 真实描述符</p></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step"><span class="n">03</span><h4>对接粗筛</h4><p>DNA 通道 / ATP 位点双靶点，批量对接脚本可生成</p></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step"><span class="n">04</span><h4>动力学精算</h4><p>100 ns MD + MM/PBSA 结合自由能与能量分解</p></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step"><span class="n">05</span><h4>机制分析</h4><p>氢键 / 盐桥 / 关键残基占位 / 通道孔径</p></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step"><span class="n">06</span><h4>界面与归档</h4><p>结果表、结合模式图、检索与一键复现</p></div>
+      </div>
+
+      <div class="grid g2" style="margin-top:22px">
+        <div class="card">
+          <h3>本机已算出的真实数据</h3>
+          <p class="sub">不依赖 GROMACS，Python + RDKit + PyMOL 直接产出</p>
+          <ul class="tick-list">
+            <li>11 个配体的 MW / LogP / HBD / HBA / TPSA / 可旋转键 / QED / Lipinski 违规 / ESOL 溶解度</li>
+            <li>11 张配体二维结构图（RDKit 从 SDF 渲染）</li>
+            <li>9IM3 双六聚体、通道关键残基、9ILZ–ssDNA 复合物三张 PyMOL 图</li>
+            <li>20 个结构的真实分辨率 / 实验方法 / 链数 / 沉积日期（mmCIF 解析）</li>
+            <li>逐条可追溯的关键残基与机制证据（5 篇核心文献，见「文献证据」页）</li>
+            <li>MARTINI 2 / 3 力场 itp、7 个 mdp 参数、7 个 GROMACS 工作流脚本，已整理入 data/forcefields/</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>还需要你提供的数据</h3>
+          <p class="sub">这些必须来自课题组计算或湿实验，不能用公开信息替代</p>
+          <ul class="tick-list warn-list">
+            <li>课题组已有的对接 / MD / MM-PBSA 结果（坐标、log、能量表）——用于真实回填打分页</li>
+            <li>本平台自算的对接网格盒中心（Life 2025 报告了 8XJ6 的 ATP 位点网格 12.92 / 7.14 / −39.96，可作为交叉参照，但不能直接套用到 9IM3 坐标系）</li>
+            <li>目标配体库扩展清单（更多天然产物 CAS 或 SMILES），现有 11 个是公开报道的代表分子</li>
+            <li>是否允许公开 E5–DNA / E5–AMPPNP 复合物坐标与密度图用于平台展示</li>
+            <li>团队希望展示的成果形态：申报书截图、软著界面图、答辩演示流程</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>边界声明</h3>
+        <p style="font-size:12px;color:var(--muted);margin:0">平台输出为「候选清单 + 机制假设」，不构成成药结论，需湿实验验证。对接与自由能页面当前显示的是接口演示值，<b>不得写入申报书或答辩材料</b>；真实数值请通过任务中心生成脚本、跑完计算后回填。</p>
+      </div>
+    </section>
+
+    <!-- ============ 结构库 ============ -->
+    <section class="page" id="page-structures">
+      <div class="page-head">
+        <h1>结构库</h1>
+        <p>猴痘病毒 E5 引物解旋酶、D5 同源蛋白与复制体公开结构（20 个）。来源：Xu et al., <em>Sci Adv</em> 2024（8WH 系列）；Zhang et al., <em>Cell Discov</em> 2024（8XJ6/8XJ7/8XJ8/8XIF/8XIG）；Cheng et al., <em>Nat Commun</em> 2025（9ILY–9IM3）；Yu et al., <em>Nature</em> 2026（9NSP 复制体）。文件为 RCSB PDB mmCIF 原始格式，可下载后用 PyMOL / ChimeraX 打开。</p>
+      </div>
+      <div class="notice">关键残基（dsDNA 通道内壁）：<b>Arg249 · Lys286 · Lys315 · Lys317</b>（Sci Adv 2024）。ATPase 位点：<b>K509 / S510 / N605 / R619 / R620 / F630 / D652</b>（Cell Discov 2024 + Life 2025）。<b>R585 / F588</b> 位于 SF3 解旋酶域的 DIL loop（580–595），直接-stack DNA 糖环并氢键磷酸骨架；<b>不是引物酶域残基</b>（v0.8 已订正）。</div>
+      <div class="toolbar">
+        <input type="text" id="structSearch" placeholder="搜索 PDB ID / 构象 / 关键词" style="min-width:280px">
+        <select id="structFilter"><option value="">全部状态</option><option value="DH">双六聚体</option><option value="apo">Apo</option><option value="ssDNA">ssDNA</option><option value="ATP">核苷酸</option><option value="primase">引物酶域可见</option><option value="homolog">同源蛋白</option><option value="autoinhibited">自抑制态</option><option value="activated">截短激活态</option><option value="replisome">复制体</option><option value="domain">单独结构域</option></select>
+        <span id="structCount" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div class="grid g3" id="structGrid"></div>
+    </section>
+
+    <!-- ============ 配体库 ============ -->
+    <section class="page" id="page-ligands">
+      <div class="page-head">
+        <h1>配体库</h1>
+        <p>天然产物活性成分数据集（11 个）。CID / 分子式 / 分子量 / SMILES / InChIKey 来自 PubChem；LogP、TPSA、氢键供受体、可旋转键、QED、Lipinski 违规、ESOL 溶解度由本机 RDKit 从真实 SDF 计算。v0.8 新增文献命中的 <b>chebulic acid</b>（CID 71308174，Life 2025），并按 PubChem Title 订正两处中文名错配。</p>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="ligandSearch" placeholder="搜索名称 / 分子式 / SMILES / InChIKey" style="min-width:320px">
+        <select id="ligandSort"><option value="mw_asc">按分子量升序</option><option value="mw_desc">按分子量降序</option><option value="qed">按 QED 降序</option><option value="logp">按 LogP 降序</option></select>
+        <span id="ligandCount" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>结构</th><th>名称</th><th>CID</th><th>分子式</th><th>MW</th><th>LogP</th><th>HBD/HBA</th><th>TPSA</th><th>QED</th><th>Lipinski</th><th>ESOL</th><th>文件</th></tr></thead>
+          <tbody id="ligandBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:10px">Lipinski 列为违规项数（0–4），ESOL 为 Delaney 预测 logS。标有「文献命中」的 4 个分子来自 Life 2025（PMID 40430198）对 8XJ6 的 Glide XP 对接，数值为<strong>文献报告值</strong>，不是本平台计算结果。注意：CID 99937814（Chebulinic acid）与 CID 442674（Chebulagic acid）均为大分子鞣质，<b>不是</b>该文命中的 chebulic acid（CID 71308174）；CID 73191 的 PubChem Title 为 Nodakenin，v0.7 的「绿原酸甲酯」为误标，已订正。</p>
+    </section>
+
+    <!-- ============ 力场库 ============ -->
+    <section class="page" id="page-forcefields">
+      <div class="page-head">
+        <h1>力场库</h1>
+        <p>本机已有 MARTINI 2（项目实际使用）与 MARTINI 3（升级备用）两套力场，已完整整理进 <span class="mono">data/forcefields/</span>。bead 类型与分子清单由脚本从 itp 原文解析，mdp 参数从实际脚本目录读取，非手工编造。另入库 8 套全原子力场（AMBER / CHARMM / OPLS / GROMOS，28 MB），另收录 12 条公开力场资料卡仅供参照。</p>
+      </div>
+      <div class="notice">两套力场不要混用：S1–S4 工作流用 <b>MARTINI 2</b>（<span class="mono">martinize2 -ff martini22</span>）；MARTINI 3 备用，需 <span class="mono">-ff martini3001</span> 及 CHARMM36 映射。本机没有 <span class="mono">gmx</span>，运行需连学校集群或本地安装 GROMACS。</div>
+      <div class="grid g4">
+        <div class="card stat"><div class="value">2</div><div class="label">已入库力场版本</div></div>
+        <div class="card stat"><div class="value">110</div><div class="label">MARTINI 2 bead 类型</div></div>
+        <div class="card stat"><div class="value">844</div><div class="label">MARTINI 3 bead 类型</div></div>
+        <div class="card stat"><div class="value">7</div><div class="label">mdp 参数文件</div></div>
+      </div>
+      <div id="ffCards" class="grid g2" style="margin-top:20px"></div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>全原子力场（已入库 · 28 MB）</h3>
+        <p class="sub">GROMACS 官方分发与 MacKerell lab 原始参数文件，未改动内容。全原子与 MARTINI 粗粒化不可混用；学校 GROMACS 5.1.5 需注意 CHARMM36 feb2026 的版本要求。</p>
+        <div id="atomisticCards" class="grid g2"></div>
+        <h4 style="margin-top:14px">配套全原子 mdp</h4>
+        <div class="table-wrap"><table id="atomisticMdpTable"></table></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>拓扑入口 shim（martini.itp）</h3>
+        <p class="sub">实际文件，点击可下载</p>
+        <div class="result-box" id="ffShim"></div>
+        <div class="card-actions"><a class="btn sm" href="data/forcefields/martini.itp" download>下载 martini.itp</a><a class="btn sm" href="data/forcefields/system.top.example" download>下载 system.top 模板</a></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>mdp 参数（可直接运行）</h3>
+        <p class="sub">从 S1 工作流复制，参数值为原文解析</p>
+        <div class="toolbar"><select id="mdpSelect"></select><button class="btn sm" onclick="copyText('mdpBox')">复制参数</button></div>
+        <div class="result-box" id="mdpBox"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>工作流脚本</h3>
+        <p class="sub">S1 双六聚体自组装全流程（00 → 05 + s2_run）</p>
+        <div class="grid g3" id="scriptGrid"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>本机其他力场文件（未入库）</h3>
+        <p class="sub">磁盘真实扫描。这些是体系拓扑或 Go 模型片段，不是可独立运行的通用力场，因此不在任务中心的可选列表里。</p>
+        <div id="ffLocalExtra"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>其他公开力场资料（本机无文件）</h3>
+        <p class="sub">每条来自官方文档或原始论文，均为资料卡。<b>未入库、任务中心不可选</b>；真要用需先下载参数、确认 GROMACS 端口并验证。</p>
+        <div id="ffPublicCards" class="grid g2"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>力场横向对比</h3>
+        <p class="sub">时间步为各力场常见设置，实际以官方文档和 mdp 为准。</p>
+        <div class="table-wrap"><table id="ffCompareTable"></table></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>资料来源</h3>
+        <p class="sub">生成时间见页面底部脚本；公开资料均带原始链接，未从二手博客抄录。</p>
+        <div id="ffSourceList"></div>
+      </div>
+
+      <div class="notice" style="margin-top:18px">
+        <b>已完成与仍在的坑：</b> 任务中心力场选项现已与力场库同步（只列 MARTINI 2 / 3）。下面两条仍需留意：项目 README 称 martini2.ff 含 proteins/solvents 全套，实际只有 DNA 与 ions 两份 itp；蛋白拓扑由 martinize2 生成的 <span class="mono">topol_*.top</span> 内联，溶剂来自教程 <span class="mono">water.gro</span>。S1 的 <span class="mono">md.mdp</span> 注释写「Martini 3」，脚本实际用 <span class="mono">-ff martini22</span>——注释过时，参数实为 MARTINI 2 体系。跑学校集群前要确认清楚。
+      </div>
+    </section>
+
+    <!-- ============ 对接粗筛 ============ -->
+    <section class="page" id="page-docking">
+      <div class="page-head">
+        <h1>分子对接粗筛</h1>
+        <p>以 E5–DNA 结合通道关键残基与 ATP 结合位点为中心，设定网格盒批量对接。下表为<strong>接口演示</strong>（非计算结果），用于展示结果表结构与排序方式。</p>
+      </div>
+      <div class="notice">⚠ 当前结合能为占位值，<b>不得用于申报材料或答辩</b>。真实打分需运行任务中心生成的脚本后回填。</div>
+      <div class="grid g4">
+        <div class="card stat"><div class="value">11</div><div class="label">待筛选配体</div></div>
+        <div class="card stat"><div class="value">3</div><div class="label">候选位点（DNA 通道 / ATP / PPI）</div></div>
+        <div class="card stat" style="--primary:#2563eb"><div class="value" style="color:#2563eb">0</div><div class="label">已完成真实计算</div></div>
+        <div class="card stat" style="--primary:#64748b"><div class="value" style="color:#64748b">—</div><div class="label">当前最优结合能</div></div>
+      </div>
+      <div class="toolbar" style="margin-top:20px">
+        <select id="siteFilter"><option value="">全部位点</option><option value="DNA通道">DNA 结合通道</option><option value="ATP位点">ATP 结合位点</option><option value="PPI界面">聚合酶-E5 界面（文献提出，无演示）</option></select>
+        <button class="btn primary" onclick="navigate('tasks')">生成对接任务脚本</button>
+      </div>
+      <div class="table-wrap dock-table-wrap">
+        <table class="dock-table">
+          <colgroup>
+            <col style="width:44px"><col style="width:200px"><col style="width:112px">
+            <col style="width:168px"><col style="width:150px">
+          </colgroup>
+          <thead><tr><th>#</th><th>分子</th><th>位点</th><th class="num">示例结合能<br>(kcal/mol)</th><th>状态 / 3D 占位</th></tr></thead>
+          <tbody id="dockingBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin:10px 0 0">点击任意行的「查看 3D 占位」即可打开空间占位视图：受体口袋残基 + 网格盒 + 配体 3D 构象，可拖拽旋转与缩放。口袋内被文献明确点名的残基按功能类别分色，右侧列出原文注释，点击可定位。</p>
+
+      <div class="card" style="margin-top:20px">
+        <h3>文献报告值对照（非本平台计算）</h3>
+        <p class="sub">Life 2025, 15(5):771, PMID 40430198：Schrödinger Glide XP，受体 PDB <b>8XJ6</b>，E5 网格中心 (12.92, 7.14, −39.96)，位点残基 K509 / S510 / T507 / F630 / D652 等。下表为该文对 982 个 Kabasura Kudineer 成分筛选后的 E5 命中值。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>分子</th><th class="num">Glide 对接分数 (kcal/mol)</th><th>关键相互作用残基（原文）</th><th>MM-GBSA ΔG (0 ns, kcal/mol)</th></tr></thead>
+          <tbody>
+            <tr><td>绿原酸 chlorogenic acid</td><td class="mono num">−13.3289</td><td>ARG514 / SER510 / LYS509 / THR507 / ALA506 / PHE630</td><td class="mono">61.10</td></tr>
+            <tr><td>诃子酸 chebulic acid</td><td class="mono num">−11.3933</td><td>THR511 / SER510 / LYS509 / LYS507 / ARG524 / ASP652</td><td class="mono">78.14</td></tr>
+            <tr><td>迷迭香酸 rosmarinic acid</td><td class="mono num">−9.8999</td><td>ASN605 / LYS509 / LYS410 / GLY508 / ASP652 / THR507 / PHE630</td><td class="mono">75.49</td></tr>
+            <tr><td>柠檬酸 citric acid</td><td class="mono num">−9.59471</td><td>THR505 / ALA506 / THR507 / ASN605 / LYS509 / SER510</td><td class="mono">原文未给具体数值</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:10px">原文 MM-GBSA 数值以正值形式报告，本表按原文照录、不作符号推断；且该文为纯计算研究，作者明确指出仍需体外与体内验证。原文毒性预测提示 chebulic acid 与 chlorogenic acid 有肾/呼吸毒性概率，chlorogenic acid 与 rosmarinic acid 有免疫毒性概率，进入实验前需复核。</p>
+      </div>
+    </section>
+
+    <!-- ============ 对接 3D 占位弹窗 ============ -->
+    <div class="modal-backdrop" id="dockModal" style="display:none">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div>
+            <h3 style="margin:0">3D 空间占位演示 <span class="tag warn">演示占位 · 非真实对接</span></h3>
+            <p class="sub" id="dockModalSub" style="margin:3px 0 0"></p>
+          </div>
+          <button class="btn" id="dockModalClose">关闭 ×</button>
+        </div>
+        <div class="dock-toolbar">
+          <label><input type="checkbox" id="dockShowPocket" checked> 口袋残基</label>
+          <label><input type="checkbox" id="dockShowKey" checked> 文献注释残基</label>
+          <label><input type="checkbox" id="dockShowLabels"> 残基名称</label>
+          <label><input type="checkbox" id="dockShowBox" checked> 网格盒</label>
+          <label><input type="checkbox" id="dockShowLigand" checked> 配体构象</label>
+          <label><input type="checkbox" id="dockSpin"> 自动旋转</label>
+          <select id="dockStyle"><option value="stick">Stick（配体棍状）</option><option value="sphere">Sphere（空间填充）</option></select>
+          <button class="btn ghost sm" id="dockReset">重置视角</button>
+        </div>
+        <div class="dock-grid">
+          <div id="dockViewer" class="dock-canvas"></div>
+          <aside class="ann-panel">
+            <div class="ann-head">
+              <b>文献注释残基</b>
+              <span class="sub" id="dockAnnCount"></span>
+            </div>
+            <div class="ann-list" id="dockAnnList"></div>
+            <div class="ann-source" id="dockAnnSource"></div>
+          </aside>
+        </div>
+        <div class="dock-info" id="dockInfo"></div>
+        <div class="notice" style="margin:12px 0 0" id="dockDisclaimer"></div>
+      </div>
+    </div>
+
+    <!-- ============ 机制分析 ============ -->
+    <section class="page" id="page-mechanism">
+      <div class="page-head">
+        <h1>界面机制分析</h1>
+        <p>下方交互视图使用公开 mmCIF 的<b>全原子坐标原位渲染</b>（与静态图同一分辨度，未粗粒化），可拖拽旋转、滚轮缩放、切换 8 种功能形态。v0.8 新增 <b>8XJ7 自抑制态</b>与 <b>8XJ8 截短激活态</b>（Cell Discov 2024, 10:67），可直接对比「AEP 域堵住通道」与「截短后通道开放」；机制结论来自 4 篇结构/功能文献，配体-残基接触统计需 MD 轨迹分析后回填。</p>
+      </div>
+
+      <!-- ============ 3D 交互查看器 ============ -->
+      <div class="card" id="viewerCard">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div>
+            <h3>3D 交互结构查看器 <span class="tag teal">全原子 · 原位分辨度</span></h3>
+            <p class="sub" style="margin-bottom:0">鼠标左键拖拽旋转 · 滚轮缩放 · 右键拖拽平移。首次切换形态需加载 0.4–4 MB PDB 数据，请稍候。</p>
+          </div>
+          <div style="font-size:11px;color:var(--muted);text-align:right">
+            <div>3Dmol.js 2.4.2 · 本地离线库</div>
+            <div id="viewerStatus">状态：等待加载</div>
+          </div>
+        </div>
+
+        <div class="viewer-toolbar">
+          <div class="tool-group">
+            <label>蛋白形态</label>
+            <select id="viewerForm"></select>
+          </div>
+          <div class="tool-group">
+            <label>显示模式</label>
+            <select id="viewerStyle">
+              <option value="cartoon">Cartoon（二级结构）</option>
+              <option value="backbone">Backbone（主链骨架）</option>
+              <option value="stick">Stick（全原子棍状）</option>
+              <option value="sphere">Sphere（空间填充）</option>
+              <option value="line">Line（全原子线框）</option>
+            </select>
+          </div>
+          <div class="tool-group">
+            <label>着色</label>
+            <select id="viewerColor">
+              <option value="chain">按链（区分六聚体）</option>
+              <option value="spectrum">按残基序列</option>
+              <option value="ss">按二级结构</option>
+              <option value="element">按元素</option>
+            </select>
+          </div>
+          <div class="tool-group tool-checks">
+            <label><input type="checkbox" id="viewerKey" checked> 关键残基</label>
+            <label><input type="checkbox" id="viewerLigand" checked> 配体 / 核酸</label>
+            <label><input type="checkbox" id="viewerSpin"> 自动旋转</label>
+          </div>
+          <div class="tool-group tool-btns">
+            <button class="btn ghost" id="viewerReset">重置视角</button>
+            <button class="btn ghost" id="viewerFullscreen">全屏</button>
+          </div>
+        </div>
+
+        <div class="viewer-shell">
+          <div id="viewer3d" class="viewer-canvas"></div>
+          <div class="viewer-legend" id="viewerLegend"></div>
+          <div class="viewer-loading" id="viewerLoading">正在加载全原子结构…</div>
+        </div>
+
+        <div class="viewer-info" id="viewerInfo"></div>
+
+        <div class="notice" style="margin-top:12px">
+          <b>分辨度说明：</b> 交互视图直接读取 RCSB mmCIF 的全部重原子坐标（9IM3 49,692 原子），未做粗粒化或降采样；静态 PNG 为同一坐标由 PyMOL 离线渲染的高清图。浏览器 WebGL 的卡通/棍状/空间填充渲染仅改变"画法"，不改变底层原子精度。受体实际计算仍需 GROMACS / 对接软件实跑。
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card">
+          <h3>头对头双六聚体（9IM3）</h3>
+          <p class="sub">EMD-60684 · 整体 ~3.31 Å · 蓝 / 橙为两个六聚体</p>
+          <img class="struct-img" src="assets/dh_overview.png" alt="9IM3 头对头双六聚体 PyMOL 渲染图">
+          <p style="font-size:11px;color:var(--muted);margin:8px 0 0">E5 以头对头方式形成双六聚体并包围 dsDNA。Sci Adv 2024 将双六聚体界面归于锌结合域（ZBD）并鉴定通道内壁 R249/K286/K315/K317；Nat Commun 2025 则描述为引物酶域介导的「头对头」接触。两篇论文对界面的表述有差异，本平台同时保留两种来源标注，不合并为单一结论。</p>
+        </div>
+        <div class="card">
+          <h3>dsDNA 通道关键残基（R249/K286/K315/K317）</h3>
+          <p class="sub">9IM3 六聚体 1 的 ZBD 内壁，品红色为残基侧链</p>
+          <img class="struct-img" src="assets/channel_residues.png" alt="E5 DNA 通道关键残基 PyMOL 渲染图">
+          <p style="font-size:11px;color:var(--muted);margin:8px 0 0">这些赖氨酸 / 精氨酸提供带正电的内壁以容纳 DNA 磷酸骨架。它们同时是对接网格盒的中心参考。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>E5–ssDNA 复合物（9ILZ）</h3>
+        <p class="sub">2.95 Å · 淡青为蛋白，黄色为 ssDNA</p>
+        <img class="struct-img wide" src="assets/ssdna_complex.png" alt="9ILZ E5-ssDNA 复合物 PyMOL 渲染图">
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 0">ATP 结合驱动六聚体沿 ssDNA 转位。9IM1 / 9IM2 捕捉了 ATP 循环中间态，可用于分析核苷酸结合口袋的构象变化。</p>
+      </div>
+
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card">
+          <h3>dsDNA 结合通道关键残基</h3>
+          <p class="sub">Nat Commun 2025 · E5 双六聚体中央通道</p>
+          <div class="heat">
+            <div class="heat-cell" style="background:#e6f5f2"><div class="r">Arg249</div><div class="v">通道内壁 · 文献确证</div></div>
+            <div class="heat-cell" style="background:#e6f5f2"><div class="r">Lys286</div><div class="v">通道内壁 · 文献确证</div></div>
+            <div class="heat-cell" style="background:#e6f5f2"><div class="r">Lys315</div><div class="v">通道内壁 · 文献确证</div></div>
+            <div class="heat-cell" style="background:#e6f5f2"><div class="r">Lys317</div><div class="v">通道内壁 · 文献确证</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:12px">Sci Adv 2024 原文指出 ZBD 的 K286、K315、K317 与 R249 构成适合容纳 DNA 的正电内壁；双六聚体中央可见弱 dsDNA 密度。（v0.7 曾误将出处标为 Nat Commun 2025，已订正。）</div>
+        </div>
+        <div class="card">
+          <h3>ATPase / DNA 相互作用残基</h3>
+          <p class="sub">Cell Discov 2024 · Nat Commun 2025 · Life 2025</p>
+          <div class="heat">
+            <div class="heat-cell" style="background:#eaf1fe"><div class="r">K509 / S510 / N605</div><div class="v">ATP γ/β-磷酸结合，突变显著降低解旋</div></div>
+            <div class="heat-cell" style="background:#eaf1fe"><div class="r">R619 / R620 / F630 / D652</div><div class="v">精氨酸手指 / 碱基堆积，ATP 位点</div></div>
+            <div class="heat-cell" style="background:#e6f5f2"><div class="r">R585 / F588</div><div class="v">SF3 解旋酶域 DIL loop（580–595）结合 DNA</div></div>
+            <div class="heat-cell" style="background:#f1f5f9"><div class="r">E78 / E79 / D81 – R387</div><div class="v">自抑制静电界面（AEP–D5N）</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:12px">Cell Discov 2024 明确证明 R585/F588 属于解旋酶域 DIL loop，而非引物酶域；K509A、S510A、N605A、R619A/R620A、F630A 均显著降低解旋活性。核苷酸掺入引发引物酶域重排并破坏双六聚体，是「界面阻断」策略的第二条候选路径。</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>第三条候选路径：锁定自抑制构象 / 阻断复制体组装</h3>
+        <p class="sub">Cell Discov 2024（PMID 38914567）· Nature 2026（PMID 42686903，PDB 9NSP）</p>
+        <p style="font-size:12px;color:#334155">全长 E5 的 AEP 域占据中央通道入口，形成不对称自抑制六聚体；去除 N 端（E5_ΔN，8XJ8）后恢复对叉状 DNA 的体外解旋活性。Cell Discov 2024 明确提出「用抗体或小分子把 E5 固定在自抑制构象」是治疗策略。2026 年 Nature 复制体研究进一步显示：聚合酶 F8 thumb 与 A22 抓住两个 E5 引物酶域（RRM 位移约 58 Å / 54 Å），把通道打开并激活解旋； ssDNA 结合残基 K151/R175/R176/K177/R304/Y306 在正痘病毒中保守，E5–F8/A22 界面与 AEP 催化残基 D70/D72/D170 均被提出为可药化位点。</p>
+        <p style="font-size:11px;color:var(--muted);margin:10px 0 0">这条路径来自文献提出的机制假设，本平台尚未为其建立对接网格或 3D 占位；任务中心仅提供脚本入口，不提供示例打分。</p>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>待回填分析项（需 MD 轨迹）</h3>
+        <div class="steps-counter">
+          <span class="step-chip">氢键数 / 占据率</span><span class="step-chip">盐桥识别</span><span class="step-chip">疏水接触</span>
+          <span class="step-chip">残基能量分解 (MM/PBSA)</span><span class="step-chip">DNA 通道孔径</span><span class="step-chip">RMSD / RMSF 稳定性</span>
+          <span class="step-chip done">结合模式图（PyMOL 已渲染骨架）</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">本机未安装 GROMACS（PATH 中无 <span class="mono">gmx</span>），动力学计算需连接学校 CPU 集群或在本地另行安装；本机开源 PyMOL 已就绪。可将课题组轨迹或自行计算结果放入 data/results 后在本页展示。</p>
+      </div>
+    </section>
+
+    <!-- ============ 任务中心 ============ -->
+    <section class="page" id="page-tasks">
+      <div class="page-head">
+        <h1>任务中心</h1>
+        <p>配置计算任务并生成可直接在本地执行的脚本模板。脚本生成后需由具备对接 / 动力学软件的用户执行；平台记录任务参数与结果路径，便于复现。</p>
+        <p class="sub">力场选项与「力场库」实时同步：粗粒化（MARTINI 2/3）与全原子（AMBER / CHARMM / OPLS / GROMOS，均已入库）分组列出。分辨率不可混用；本项目 S1–S4 用 MARTINI 2。全原子脚本按水模型与配体参数方案生成骨架。PPI 位点来自 Nature 2026 的机制提出，本平台不提供虚构网格参数，脚本会提示先自行定义盒中心。</p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>新建对接任务</h3>
+          <p class="sub">生成 AutoDock Vina 批处理命令（需本机安装 Vina 与 MGLTools / OpenBabel）</p>
+          <div class="form-grid">
+            <div><label>受体结构</label><select id="taskReceptor"></select></div>
+            <div><label>对接位点</label><select id="taskSite"><option value="DNA">DNA 结合通道（R249/K286/K315/K317 · Sci Adv 2024）</option><option value="ATP">ATP 位点（K509/S510/N605/F630/D652 · Cell Discov 2024 + Life 2025）</option><option value="PPI">聚合酶-E5 界面（Nature 2026 提出，网格需自建）</option></select></div>
+            <div><label>配体库</label><select id="taskLib"><option value="all">全部 11 个配体</option><option value="natural">天然产物（全部）</option><option value="custom">自定义（后续导入）</option></select></div>
+            <div><label>Exhaustiveness</label><input type="text" id="taskExh" value="16"></div>
+            <div><label>输出目录</label><input type="text" id="taskOut" value="data/results/docking"></div>
+          </div>
+          <button class="btn primary" style="margin-top:14px" onclick="genDockingScript()">生成对接脚本</button>
+          <button class="btn" style="margin-top:14px" onclick="copyText('taskOutput')">复制脚本</button>
+        </div>
+        <div class="card">
+          <h3>新建动力学任务</h3>
+          <p class="sub">生成 GROMACS 平衡 / 生产 MD 命令骨架（按所选力场切换粗粒化或全原子流程；CPU，适配学校 PBS 12 核节点）</p>
+          <div class="form-grid">
+            <div><label>复合物</label><select id="mdComplex"><option value="E5-9IM3-ligand">E5 双六聚体 + 候选配体</option><option value="E5-9ILZ-ligand">E5-ssDNA + 候选配体</option><option value="E5-9IM1-ligand">ATP 中间态 + 候选配体</option><option value="E5-8XJ7-ligand">全长自抑制态 + 候选配体（8XJ7）</option><option value="MPXV-replisome-9NSP">复制体 + 候选配体（9NSP，需更多算力）</option></select></div>
+            <div><label>模拟时长</label><select id="mdTime"><option value="100">100 ns</option><option value="50">50 ns</option><option value="20">20 ns（快速验证）</option></select></div>
+            <div><label>力场（同步力场库）</label><select id="mdForce"></select></div>
+            <div><label>CPU 线程数</label><input type="text" id="mdThreads" value="12"></div>
+          </div>
+          <p class="sub" id="mdForceNote" style="margin-top:8px"></p>
+          <button class="btn primary" style="margin-top:14px" onclick="genMDScript()">生成 MD 脚本</button>
+          <button class="btn" style="margin-top:14px" onclick="copyText('taskOutput')">复制脚本</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>生成的脚本</h3>
+        <p class="sub">脚本为可复用模板；执行前请确认集群软件、力场参数与 CPU 核数。mdp 直接引用力场库目录，无需另建 mdps/。</p>
+        <div class="result-box" id="taskOutput">// 点击上方按钮生成脚本…</div>
+      </div>
+    </section>
+
+    <!-- ============ 文献证据 ============ -->
+    <section class="page" id="page-evidence">
+      <div class="page-head">
+        <h1>文献证据</h1>
+        <p>v0.8 把所有关键结论回溯到原文。结构编号与残基编号跨文献对照时保留各自出处，不把不同论文的表述合并成单一结论。项目设计见《抗猴痘病毒 E5 靶点候选药物虚拟筛选与评估平台-项目计划书》。</p>
+      </div>
+
+      <div class="card">
+        <h3>1. 双六聚体、dsDNA 通道与结构域划分</h3>
+        <p class="sub">Xu Y, Wu Y, Zhang Y, et al. <em>Sci Adv</em> 2024;10(34):eadl1150 · DOI 10.1126/sciadv.adl1150 · PMID 39167653 · PMCID PMC11338233</p>
+        <p style="font-size:12px;color:#334155">报告 7 个双六聚体（DH）与 6 个单六聚体构象；DH 由锌结合域界面形成，中央通道密度提示潜在 dsDNA，据此鉴定 <b>Arg249 / Lys286 / Lys315 / Lys317</b>。E5 为 785 aa，结构域划分为引物酶域 1–237、锌结合域 238–322、collar 323–403、AAA+ 解旋酶域 404–705、C 端域 706–785。系列 PDB 包括 8WH0（2.51 Å）、8WH3、8WH4（3.03 Å）、8WH2、8WH6 等。</p>
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 0">原文摘要句：“The DH is formed through the interface of zinc-binding domains … helps to identify dsDNA binding residues Arg249, Lys286, Lys315, and Lys317.”</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>2. 全长 E5 的自抑制构象（可直接作为阻断策略）</h3>
+        <p class="sub">Zhang W, Liu Y, Yang M, et al. <em>Cell Discov</em> 2024;10:67 · DOI 10.1038/s41421-024-00680-1 · PMID 38914567 · PMCID PMC11196578</p>
+        <p style="font-size:12px;color:#334155">全长 E5 形成不对称自抑制六聚体，AEP 域位于中央环入口、阻碍 DNA 以正确方向进入；去除 N 端（E5_ΔN, aa 322–785）后首次在体外观察到对叉状 DNA 的解旋活性。DIL loop（580–595）中 <b>Arg585</b> 与 DNA 磷酸骨架形成氢键、<b>Phe588</b> 与糖环堆积，突变后解旋活性显著下降；ATP 侧 <b>K509 / S510 / N605 / R619 / R620 / F630</b> 为关键残基，<b>T505 / T507 / L655</b> 为中等重要。自抑制静电界面涉及 AEP 的 Glu78/Glu79/Asp81 与 D5N 的 Arg387。PDB：8XJ6（apo）、8XJ7（E5/DNA）、8XJ8（E5_ΔN/DNA）、8XIF、8XIG。</p>
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 0">原文明确提出：“fixing the conformation of MPXV E5 at the inhibited state by antibodies or small molecules will be a good strategy to treat MPXV.” 这是本平台「锁定自抑制构象」候选位点的直接依据。</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>3. 双六聚体解离与 ATP 循环（界面阻断路径）</h3>
+        <p class="sub">Cheng Y, Han P, Peng Q, et al. <em>Nat Commun</em> 2025;16:5176 · DOI 10.1038/s41467-025-60539-1 · PMID 40467608</p>
+        <p style="font-size:12px;color:#334155">五个 E5–ssDNA–ATP 结构支持 ATP 循环驱动的「非经典伴随转位（non-classical escort）」模型；双六聚体包围 dsDNA，核苷酸掺入引发引物酶域构象重排并使双六聚体解聚；解旋酶域还作为 DNA 支架增强引物酶功能。结构重建了「dsDNA 加载—DNA 解链—ssDNA 转位」路径。PDB 9IM3/9ILY/9ILZ/9IM0/9IM1/9IM2，EMD-60676–60684。</p>
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 0"><b>文献分歧如实标注：</b>本文把头对头界面归于引物酶结构域；Sci Adv 2024 归于锌结合域界面。两者实验条件不同，本平台不合并为单一机制，DH 相关注释同时标出两篇出处。</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>4. 复制体组装解除自抑制（2026 年新增依据）</h3>
+        <p class="sub">Yu Z, Sathyanarayana P, Tan JMJ, et al. <em>Nature</em>, 在线发表 2026-09-02 · DOI 10.1038/s41586-026-10937-2 · PMID 42686903 · PDB 9NSP（4.10 Å）</p>
+        <p style="font-size:12px;color:#334155">冷冻电镜 + 单分子光镊显示：聚合酶全酶（F8/A22/E4）结合后，E5 的两个引物酶域发生大规模重排（RRM 位移约 58 Å 与 54 Å），分别结合 F8 thumb 与 A22，打开被自身堵塞的 ssDNA 通道并激活解旋；聚合酶浓度升高使解旋暂停比例由约 18.4% 降至 8.9%，去除 RRM 后约 1%。ssDNA 识别残基 <b>K151 / R175 / R176 / K177 / R304 / Y306</b> 在正痘病毒中保守；AEP 催化残基 <b>D70 / D72 / D170</b>（Cell Discov 2024 亦有突变验证）与 E5–F8/A22 界面为后续抑制剂设计提供了明确的结构位点。</p>
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 0">该文为机制研究，未测试候选化合物；本平台仅把其界面结论作为「候选阻断路径」，不据此编造打分。</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>5. 天然产物命中的计算证据与毒性提示</h3>
+        <p class="sub">Life 2025;15(5):771 · DOI 10.3390/life15050771 · PMID 40430198</p>
+        <p style="font-size:12px;color:#334155">对 Kabasura Kudineer 复方 982 个成分做 Glide XP 对接、100 ns MD 与 MM-GBSA，受体为 PDB <b>8XJ6</b>，E5 网格中心 (12.92, 7.14, −39.96)。命中绿原酸（−13.3289）、chebulic acid（−11.3933）、迷迭香酸（−9.8999）、柠檬酸（−9.59471 kcal/mol）；相互作用残基集中在 K509/S510/T507/F630/D652 等 ATP 位点。ProTox-3.0 提示 chebulic acid 与 chlorogenic acid 可能有肾/呼吸毒性，chlorogenic acid 与 rosmarinic acid 有免疫毒性概率。</p>
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 0">原文结论：“further in vitro and in vivo research … are necessary.” 因此本平台把这些数值标为文献报告值，而非本平台自算或实验验证结果。</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>6. 与课题组既有工作的衔接</h3>
+        <p class="sub">项目计划书 · 范翔, 刘子建, 贾梦珂, 艾洪奇. <em>高等学校化学学报</em> 2026;47(6)</p>
+        <p style="font-size:12px;color:#334155">课题组从 ZINC 库 9803 个分子筛出 6 个 A42R 候选化合物，其中 ZINC000000538152 结合能 −236.3 kJ/mol，通过盐桥/氢键/π-阳离子作用增强结合稳定性。本项目换靶点（A42R → E5）、换互作对（宿主蛋白结合 → DNA / ATP / PPI 界面）、换配体库（ZINC 全库 → 天然产物）、换交付形态（单次计算 → 可复用平台）。</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>7. 背景：抗病毒药物现状（扩展阅读）</h3>
+        <p class="sub">Zhong Q, Hu S, Xie X, et al. <em>Chem Rev</em>. 2026;126(16):9307–9356 · DOI 10.1021/acs.chemrev.6c00118</p>
+        <p style="font-size:12px;color:#334155">该综述系统梳理正痘病毒生命周期各阶段的靶点与药物，明确指出迄今仅特考韦瑞获 EMA 批准用于 MPXV 感染，支持计划书「特异性抗病毒药物仍然紧缺」的背景判断；其「抑制 DNA 复制与加工」章节为 E5 作为复制核心靶点提供了药物研发语境。此为综述性背景依据，不用于替代 E5 的结构与机制原始文献。</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>边界与不确定性</h3>
+        <p style="font-size:12px;color:#334155">① 平台输出为候选清单与机制假设，未做湿实验，不宣称成药。② 对接表中的示例分数是界面占位值；文献报告值单独列表，二者不得混用。③ 不同文献对双六聚体界面、MM-GBSA 符号约定存在差异，本页按原文照录。④ 学校集群 GROMACS 尚未接入，MD/MM-PBSA 结果需实跑后回填。</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>原始文献（按引用顺序）</h3>
+        <ol style="font-size:12px;color:#334155;padding-left:18px">
+          <li>Xu Y, Wu Y, Zhang Y, et al. Essential and multifunctional mpox virus E5 helicase-primase in double and single hexamer. <em>Sci Adv</em>. 2024;10(34):eadl1150. DOI: 10.1126/sciadv.adl1150</li>
+          <li>Zhang W, Liu Y, Yang M, et al. Structural and functional insights into the helicase protein E5 of Mpox virus. <em>Cell Discov</em>. 2024;10:67. DOI: 10.1038/s41421-024-00680-1</li>
+          <li>Cheng Y, Han P, Peng Q, et al. Assembly and breakage of head-to-head double hexamer reveals mpox virus E5-catalyzed DNA unwinding initiation. <em>Nat Commun</em>. 2025;16:5176. DOI: 10.1038/s41467-025-60539-1</li>
+          <li>Yu Z, Sathyanarayana P, Tan JMJ, et al. Structure and operating principles of a monkeypox virus replisome. <em>Nature</em>. 2026. DOI: 10.1038/s41586-026-10937-2</li>
+          <li>Priya SP, Amalraj S, Padmanabhan V, et al. Evaluating the Antiviral Potential of Polyherbal Formulation (Kabasura Kudineer) Against Monkeypox Virus: Targeting E5, Poxin, and DNA Polymerase Through Multifaceted Drug Discovery Approaches. <em>Life (Basel)</em>. 2025;15(5):771. DOI: 10.3390/life15050771. PMID: 40430198</li>
+          <li>范翔, 刘子建, 贾梦珂, 艾洪奇. 靶向猴痘 A42R 病毒的药物筛选和再利用：结合机制的模拟研究. <em>高等学校化学学报</em>. 2026;47(6)</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 数据与说明 ============ -->
+    <section class="page" id="page-about">
+      <div class="page-head">
+        <h1>数据与说明</h1>
+        <p>本版本严格区分「公开真实数据」「本机计算数据」与「占位演示数据」。</p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>数据来源</h3>
+          <table>
+            <thead><tr><th>数据</th><th>来源</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>20 个结构 mmCIF</td><td>RCSB PDB · Sci Adv 2024 / Cell Discov 2024 / Nat Commun 2025 / Nature 2026</td><td><span class="tag teal">真实下载</span></td></tr>
+              <tr><td>11 个配体 SDF</td><td>PubChem PUG REST + RDKit ETKDGv3/MMFF94（新配体）</td><td><span class="tag teal">真实下载/计算</span></td></tr>
+              <tr><td>配体描述符</td><td>本机 RDKit 2026.09.2 从 SDF 计算</td><td><span class="tag teal">本机计算</span></td></tr>
+              <tr><td>结构图</td><td>本机开源 PyMOL 从 mmCIF 渲染</td><td><span class="tag teal">本机渲染</span></td></tr>
+              <tr><td>关键残基注释</td><td>5 篇核心文献原文逐条转录，见「文献证据」</td><td><span class="tag teal">文献整理</span></td></tr>
+              <tr><td>文献报告对接值</td><td>Life 2025, 15(5):771, PMID 40430198</td><td><span class="tag warn">非本平台计算</span></td></tr>
+            <tr><td>3D 交互结构数据</td><td>RCSB PDB mmCIF → gemmi 转全原子 PDB → 3Dmol.js</td><td><span class="tag teal">已入库</span></td></tr>
+            <tr><td>对接 3D 占位演示</td><td>9ILZ 口袋残基 + 几何中心 + RDKit ETKDG/MMFF 配体构象</td><td><span class="tag warn">演示占位 · 非对接</span></td></tr>
+              <tr><td>口袋残基文献注释</td><td>Cheng et al., Nat Commun 2025, Fig. 3/4/5 原文逐条转录</td><td><span class="tag teal">已入库</span></td></tr>
+              <tr><td>v0.7 存根</td><td>桌面 E5-VS-Platform_v0.7_stub/（完整副本，可回滚）</td><td><span class="tag teal">已保留</span></td></tr>
+              <tr><td>MARTINI 2/3 力场</td><td>本机 E5_Martini_Workflow + 桌面 itp/</td><td><span class="tag teal">已入库</span></td></tr>
+              <tr><td>全原子力场 8 套</td><td>GROMACS 官方源 + MacKerell lab</td><td><span class="tag teal">已入库</span></td></tr>
+            <tr><td>其他力场资料</td><td>AMBER / GROMACS 官方文档 + 原始论文</td><td><span class="tag warn">仅资料</span></td></tr>
+              <tr><td>对接打分 / MM-PBSA</td><td>占位演示</td><td><span class="tag warn">待计算</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>文件结构</h3>
+          <div class="mono" style="font-size:11px;line-height:1.9;color:#334155">
+            E5-VS-Platform/<br>
+            ├─ index.html　　　　　 网站入口<br>
+            ├─ assets/<br>
+            │　├─ style.css　　　　样式<br>
+            │　├─ app.js　　　　　 交互逻辑<br>
+            │　├─ ligand_props.js　 RDKit 描述符<br>
+            │　├─ structure_data.js 结构元数据<br>
+            │　├─ forcefield_data.js 力场元数据<br>
+            │　├─ vendor/3Dmol-min.js　本地 3D 查看库（离线）<br>
+            │　├─ dock_demo_data.js　 对接占位数据（口袋+配体3D）<br>
+            │　├─ models/*.js　　　 8 种形态全原子 PDB（3D 查看）<br>
+            │　├─ ligands/*.png　　 配体结构图<br>
+            │　└─ *.png　　　　　　PyMOL 结构图<br>
+            ├─ data/<br>
+            │　├─ structures/　　　 20 个 .cif<br>
+            │　├─ ligands/　　　　 11 个 .sdf + JSON<br>
+            │　├─ forcefields/　　 MARTINI 2/3 + 8 套全原子 + mdp + 脚本<br>
+            │　└─ results/　　　　 计算结果（待生成）<br>
+            └─ 启动平台.bat　　　　 本地启动脚本<br>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:10px">双击 index.html 可离线查看；若浏览器限制本地文件读取，运行「启动平台.bat」后用浏览器打开提示的地址。</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>可复现脚本</h3>
+        <p class="sub">所有数据生成脚本保存在桌面 Workbuddy/scripts/</p>
+        <div class="mono" style="font-size:11px;color:#334155;line-height:1.9">
+          fetch_structures.py　 从 RCSB 下载正确结构<br>
+          probe_cif.py　　　　　解析 mmCIF 元数据<br>
+          build_structures.py　 生成结构库 JSON<br>
+          build_ligands.py　　　RDKit 描述符 + 配体结构图<br>
+          render_pymol2.pml　　 PyMOL 渲染结构图<br>
+          build_forcefields.py　解析 itp/mdp → 力场库数据<br>
+          fetch_atomistic_ff.py　下载 8 套全原子力场<br>
+          build_viewer_models.py　mmCIF → 全原子 PDB → 3D 查看数据<br>
+          build_docking_demo.py　口袋中心+口袋残基+RDKit 3D 配体构象+文献残基注释
+          build_v08_data.py　　　v0.8 文献校订：配体命名订正 + 5 个新结构入库
+          build_viewer_models_v08.py　新增 8XJ7/8XJ8 自抑制与激活态 3D 模型
+          verify_taskforce.js　　前端交互回归验证
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>E5-VS v0.8 · 文献校订版 · 20 结构 / 11 配体 / 8 形态 / 5 篇核心文献 · v0.7 存根已保留 · 计算结果为占位，以实际运行为准</footer>
+<script src="assets/vendor/3Dmol-min.js"></script>
+<script src="assets/models/manifest.js"></script>
+<script src="assets/dock_demo_data.js"></script>
+<script src="assets/ligands_data.js"></script>
+<script src="assets/ligand_props.js"></script>
+<script src="assets/structure_data.js"></script>
+<script src="assets/forcefield_data.js"></script>
+<script src="assets/other_ff_data.js"></script>
+<script src="assets/atomistic_data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

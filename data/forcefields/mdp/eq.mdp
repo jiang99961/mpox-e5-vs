@@ -1,0 +1,48 @@
+; ===== Martini 3 平衡（NVT 温度 + Berendsen 压力，~1 ns）=====
+; 沿用 Martini 官方 "Proteins in Solution" 教程：平衡阶段开位置限制 -DPOSRES
+; （martinize2 输出的每个蛋白 moleculetype 已带 #ifdef POSRES 的 [ position_restraints ]）
+define                   = -DPOSRES
+
+integrator               = md
+dt                       = 0.02
+nsteps                   = 50000
+
+nstxout                  = 5000
+nstvout                  = 5000
+nstfout                  = 0
+nstenergy                = 5000
+nstlog                   = 5000
+
+cutoff-scheme            = verlet
+nstlist                  = 10
+ns_type                  = grid
+pbc                      = xyz
+
+coulombtype              = reaction-field
+rcoulomb                 = 1.1
+epsilon_r                = 15
+epsilon_rf               = 0.0
+
+vdwtype                  = cutoff
+vdw-modifier             = Potential-shift-verlet
+rvdw                     = 1.1
+DispCorr                 = EnerPres
+
+constraint_algorithm     = lincs
+lincs_iter               = 10
+lincs_order              = 8
+
+; 温度耦合
+tcoupl                   = v-rescale
+tc-grps                  = System
+tau_t                    = 1.0
+ref_t                    = 310
+
+; 压力耦合（平衡阶段用 Berendsen，温和弛豫）
+pcoupl                   = berendsen
+tau_p                    = 12.0
+compressibility          = 3e-4
+ref_p                    = 1.0
+
+gen_vel                  = yes
+gen_temp                 = 310

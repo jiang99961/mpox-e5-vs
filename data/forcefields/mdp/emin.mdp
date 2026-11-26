@@ -1,0 +1,26 @@
+; ===== Martini 3 能量最小化 =====
+integrator               = steep
+nsteps                   = 10000
+emtol                    = 1000.0
+emstep                   = 0.01
+
+cutoff-scheme            = verlet
+nstlist                  = 10
+ns_type                  = grid
+pbc                      = xyz
+
+coulombtype              = reaction-field
+rcoulomb                 = 1.1
+epsilon_r                = 15
+epsilon_rf               = 0.0
+
+vdwtype                  = cutoff
+vdw-modifier             = Potential-shift-verlet
+rvdw                     = 1.1
+DispCorr                 = EnerPres
+
+constraint_algorithm     = lincs
+lincs_iter               = 10
+lincs_order              = 8
+
+; 粗粒化体系不需要长程静电/PME（极性水 PW 时改此段，见 README §7）

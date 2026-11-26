@@ -1,0 +1,26 @@
+; ===== S2 伞形窗口（umbrella window）— 沿 dsDNA 轴向拉出取样 =====
+; 贴合 GROMACS Umbrella Sampling 教程；关键词与 S3 的 pull.mdp 一致，
+; 仅把 pull-group2-name 换成 DNA、pull-coord1-dim 改为 N N Y（锁定 Z 轴）。
+; 每个窗口用 pull-coord1-init = 该窗口真实的 DNA↔HEX_A COM 距离
+; （由 s2_run.sh 按 SMD 轨迹写入）。
+include                  = md.mdp
+dt                       = 0.02
+nsteps                   = 2500000          ; 每窗口 50 ns（CG 尺度足够；可按需增减）
+
+pull                     = yes
+pull-ngroups             = 2
+pull-group1-name         = HEX_A           ; 参考组（双六聚体，锚定）
+pull-group2-name         = DNA             ; 拉拽组（dsDNA，被拉出通道）
+
+pull-coord1-type         = umbrella
+pull-coord1-geometry     = distance
+pull-coord1-groups       = 1 2
+pull-coord1-dim          = N N Y           ; 仅沿 Z 轴（通道轴向）取样
+pull-coord1-init         = 6.0             ; 占位；脚本按 SMD 轨迹替换成各窗口真实距离
+pull-coord1-k            = 500             ; kJ/mol/nm^2（教程常用 1000，CG 尺度 500 已够刚）
+pull-coord1-rate         = 0.0             ; 窗口内不连续拉动
+pull-nstxout             = 5000
+
+; S2 涉及 ZBD 正电荷通道抓 DNA：强烈建议用极性水（PW）。
+; 切换方法（详见 README §7）：把 mdp 里的水相关设置改为 PW，并在构建时
+; 用 water_polarizable.gro 替代 water.gro（见 s2_run.sh 顶部的 WATER 变量）。

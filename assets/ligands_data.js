@@ -1,0 +1,130 @@
+const LIGANDS_EMBEDDED = [
+  {
+    "name": "绿原酸",
+    "cid": 1794427,
+    "CID": 1794427,
+    "MolecularFormula": "C16H18O9",
+    "MolecularWeight": "354.31",
+    "SMILES": "C1[C@H]([C@H]([C@@H](C[C@@]1(C(=O)O)O)OC(=O)/C=C/C2=CC(=C(C=C2)O)O)O)O",
+    "ConnectivitySMILES": "C1C(C(C(CC1(C(=O)O)O)OC(=O)C=CC2=CC(=C(C=C2)O)O)O)O",
+    "InChIKey": "CWVRJTMFETXNAD-JUHZACGLSA-N",
+    "IUPACName": "(1S,3R,4R,5R)-3-[(E)-3-(3,4-dihydroxyphenyl)prop-2-enoyl]oxy-1,4,5-trihydroxycyclohexane-1-carboxylic acid"
+  },
+  {
+    "name": "迷迭香酸",
+    "cid": 5281792,
+    "CID": 5281792,
+    "MolecularFormula": "C18H16O8",
+    "MolecularWeight": "360.3",
+    "SMILES": "C1=CC(=C(C=C1C[C@H](C(=O)O)OC(=O)/C=C/C2=CC(=C(C=C2)O)O)O)O",
+    "ConnectivitySMILES": "C1=CC(=C(C=C1CC(C(=O)O)OC(=O)C=CC2=CC(=C(C=C2)O)O)O)O",
+    "InChIKey": "DOUMFZQKYFQNTF-WUTVXBCWSA-N",
+    "IUPACName": "(2R)-3-(3,4-dihydroxyphenyl)-2-[(E)-3-(3,4-dihydroxyphenyl)prop-2-enoyl]oxypropanoic acid"
+  },
+  {
+    "name": "诃子酸",
+    "cid": 99937814,
+    "CID": 99937814,
+    "MolecularFormula": "C41H32O27",
+    "MolecularWeight": "956.7",
+    "SMILES": "C1=C(C=C(C(=C1O)O)O)C(=O)OC[C@@H]2[C@@H]3[C@@H]([C@H]([C@@H](O2)OC(=O)C4=CC(=C(C(=C4)O)O)O)OC(=O)C5=CC(=C(C6=C5[C@H]([C@@H](C(=O)O3)CC(=O)O)[C@H](C(=O)O6)O)O)O)OC(=O)C7=CC(=C(C(=C7)O)O)O",
+    "ConnectivitySMILES": "C1=C(C=C(C(=C1O)O)O)C(=O)OCC2C3C(C(C(O2)OC(=O)C4=CC(=C(C(=C4)O)O)O)OC(=O)C5=CC(=C(C6=C5C(C(C(=O)O3)CC(=O)O)C(C(=O)O6)O)O)O)OC(=O)C7=CC(=C(C(=C7)O)O)O",
+    "InChIKey": "YGVHOSGNOYKRIH-AVXZFDTDSA-N",
+    "IUPACName": "2-[(4R,5S,7R,8R,11S,12S,13R,21S)-13,17,18-trihydroxy-2,10,14-trioxo-5,21-bis[(3,4,5-trihydroxybenzoyl)oxy]-7-[(3,4,5-trihydroxybenzoyl)oxymethyl]-3,6,9,15-tetraoxatetracyclo[10.7.1.14,8.016,20]henicosa-1(19),16(20),17-trien-11-yl]acetic acid",
+    "english": "Chebulinic acid",
+    "source_note": "PubChem Title = Chebulinic acid；与 Life 2025 命中的 chebulic acid（CID 71308174）不是同一分子"
+  },
+  {
+    "name": "柠檬酸",
+    "cid": 311,
+    "CID": 311,
+    "MolecularFormula": "C6H8O7",
+    "MolecularWeight": "192.12",
+    "SMILES": "C(C(=O)O)C(CC(=O)O)(C(=O)O)O",
+    "ConnectivitySMILES": "C(C(=O)O)C(CC(=O)O)(C(=O)O)O",
+    "InChIKey": "KRKNYBCHXYNGOX-UHFFFAOYSA-N",
+    "IUPACName": "2-hydroxypropane-1,2,3-tricarboxylic acid"
+  },
+  {
+    "name": "咖啡酸",
+    "cid": 689043,
+    "CID": 689043,
+    "MolecularFormula": "C9H8O4",
+    "MolecularWeight": "180.16",
+    "SMILES": "C1=CC(=C(C=C1/C=C/C(=O)O)O)O",
+    "ConnectivitySMILES": "C1=CC(=C(C=C1C=CC(=O)O)O)O",
+    "InChIKey": "QAIPRVGONGVQAS-DUXPYHPUSA-N",
+    "IUPACName": "(E)-3-(3,4-dihydroxyphenyl)prop-2-enoic acid"
+  },
+  {
+    "name": "鞣花酸",
+    "cid": 5281855,
+    "CID": 5281855,
+    "MolecularFormula": "C14H6O8",
+    "MolecularWeight": "302.19",
+    "SMILES": "C1=C2C3=C(C(=C1O)O)OC(=O)C4=CC(=C(C(=C43)OC2=O)O)O",
+    "ConnectivitySMILES": "C1=C2C3=C(C(=C1O)O)OC(=O)C4=CC(=C(C(=C43)OC2=O)O)O",
+    "InChIKey": "AFSDNFLWKVMVRB-UHFFFAOYSA-N",
+    "IUPACName": "6,7,13,14-tetrahydroxy-2,9-dioxatetracyclo[6.6.2.04,16.011,15]hexadeca-1(15),4,6,8(16),11,13-hexaene-3,10-dione"
+  },
+  {
+    "name": "紫花前胡苷",
+    "cid": 73191,
+    "CID": 73191,
+    "MolecularFormula": "C20H24O9",
+    "MolecularWeight": "408.4",
+    "SMILES": "CC(C)([C@H]1CC2=C(O1)C=C3C(=C2)C=CC(=O)O3)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O",
+    "ConnectivitySMILES": "CC(C)(C1CC2=C(O1)C=C3C(=C2)C=CC(=O)O3)OC4C(C(C(C(O4)CO)O)O)O",
+    "InChIKey": "HXCGUCZXPFBNRD-DNLMCPORSA-N",
+    "IUPACName": "(2R)-2-[2-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxypropan-2-yl]-2,3-dihydrofuro[3,2-g]chromen-7-one",
+    "source_note": "PubChem CID 73191 Title = Nodakenin；v0.7 中文名「绿原酸甲酯」有误，v0.8 已订正"
+  },
+  {
+    "name": "异绿原酸A",
+    "cid": 6474310,
+    "CID": 6474310,
+    "MolecularFormula": "C25H24O12",
+    "MolecularWeight": "516.4",
+    "SMILES": "C1C(C[C@H](C([C@@H]1OC(=O)/C=C/C2=CC(=C(C=C2)O)O)O)OC(=O)/C=C/C3=CC(=C(C=C3)O)O)(O)C(=O)O",
+    "ConnectivitySMILES": "C1C(C(C(CC1(C(=O)O)O)OC(=O)C=CC2=CC(=C(C=C2)O)O)O)OC(=O)C=CC3=CC(=C(C=C3)O)O",
+    "InChIKey": "KRZBCHWVBQOTNZ-RDJMKVHDSA-N",
+    "IUPACName": "trans-(3R,5R)-3,5-bis[[(E)-3-(3,4-dihydroxyphenyl)prop-2-enoyl]oxy]-1,4-dihydroxycyclohexane-1-carboxylic acid"
+  },
+  {
+    "name": "诃子鞣酸",
+    "cid": 442674,
+    "CID": 442674,
+    "MolecularFormula": "C41H30O27",
+    "MolecularWeight": "954.7",
+    "SMILES": "C1[C@@H]2[C@@H]3[C@@H]([C@H]([C@@H](O2)OC(=O)C4=CC(=C(C(=C4)O)O)O)OC(=O)C5=CC(=C(C6=C5[C@H]([C@@H](C(=O)O3)CC(=O)O)[C@@H](C(=O)O6)O)O)O)OC(=O)C7=CC(=C(C(=C7C8=C(C(=C(C=C8C(=O)O1)O)O)O)O)O)O",
+    "ConnectivitySMILES": "C1C2C3C(C(C(O2)OC(=O)C4=CC(=C(C(=C4)O)O)O)OC(=O)C5=CC(=C(C6=C5C(C(C(=O)O3)CC(=O)O)C(C(=O)O6)O)O)O)OC(=O)C7=CC(=C(C(=C7C8=C(C(=C(C=C8C(=O)O1)O)O)O)O)O)O",
+    "InChIKey": "HGJXAVROWQLCTP-YABCKIEDSA-N",
+    "IUPACName": "2-[(4R,5S,7R,25S,26R,29S,30S,31S)-13,14,15,18,19,20,31,35,36-nonahydroxy-2,10,23,28,32-pentaoxo-5-(3,4,5-trihydroxybenzoyl)oxy-3,6,9,24,27,33-hexaoxaheptacyclo[28.7.1.04,25.07,26.011,16.017,22.034,38]octatriaconta-1(37),11,13,15,17,19,21,34(38),35-nonaen-29-yl]acetic acid",
+    "english": "Chebulagic acid",
+    "source_note": "PubChem Title = Chebulagic acid；与 Life 2025 命中的 chebulic acid（CID 71308174）不是同一分子"
+  },
+  {
+    "name": "柯里拉京",
+    "cid": 73568,
+    "CID": 73568,
+    "MolecularFormula": "C27H22O18",
+    "MolecularWeight": "634.5",
+    "SMILES": "C1[C@@H]2[C@H]([C@@H]([C@H]([C@@H](O2)OC(=O)C3=CC(=C(C(=C3)O)O)O)O)OC(=O)C4=CC(=C(C(=C4C5=C(C(=C(C=C5C(=O)O1)O)O)O)O)O)O)O",
+    "ConnectivitySMILES": "C1C2C(C(C(C(O2)OC(=O)C3=CC(=C(C(=C3)O)O)O)O)OC(=O)C4=CC(=C(C(=C4C5=C(C(=C(C=C5C(=O)O1)O)O)O)O)O)O)O",
+    "InChIKey": "TUSDEZXZIZRFGC-XIGLUPEJSA-N",
+    "IUPACName": "[(1S,19R,21S,22R,23R)-6,7,8,11,12,13,22,23-octahydroxy-3,16-dioxo-2,17,20-trioxatetracyclo[17.3.1.04,9.010,15]tricosa-4,6,8,10,12,14-hexaen-21-yl] 3,4,5-trihydroxybenzoate"
+  },
+  {
+    "name": "诃子酸 chebulic acid",
+    "cid": 71308174,
+    "CID": 71308174,
+    "MolecularFormula": "C14H12O11",
+    "MolecularWeight": "356.24",
+    "SMILES": "C1=C2C(=C(C(=C1O)O)O)C(C(OC2=O)C(=O)O)C(CC(=O)O)C(=O)O",
+    "ConnectivitySMILES": "C1=C2C(=C(C(=C1O)O)O)C(C(OC2=O)C(=O)O)C(CC(=O)O)C(=O)O",
+    "InChIKey": "COZMWVAACFYLBI-XJEVXTIOSA-N",
+    "IUPACName": "(2S)-2-[(3S,4S)-3-carboxy-5,6,7-trihydroxy-1-oxo-3,4-dihydroisochromen-4-yl]butanedioic acid",
+    "english": "Chebulic acid",
+    "source_note": "Life 2025, 15(5):771, PMID 40430198；PubChem CID 71308174"
+  }
+];

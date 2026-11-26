@@ -1,0 +1,25 @@
+; ===== S3 伞形窗口（umbrella window）— 贴合 GROMACS Umbrella Sampling 教程 =====
+; 沿用 md.mdp 的积分/温控/压力设置，仅替换 pull 块。
+; 每个窗口用 pull-coord1-init = 该窗口的实际 COM 距离（由 04_run_pull.sh 按 SMD 轨迹写入）。
+include                  = md.mdp
+dt                       = 0.02
+nsteps                   = 2500000        ; 每窗口 50 ns（CG 尺度足够；可按需增减）
+
+; ---- pull 设置（关键词与官方教程一致）----
+pull                     = yes
+pull-ngroups             = 2
+pull-group1-name         = HEX_A         ; 参考组（双六聚体中的六聚体 A）
+pull-group2-name         = HEX_B         ; 拉拽组（六聚体 B）
+
+pull-coord1-type         = umbrella
+pull-coord1-geometry     = distance
+pull-coord1-groups       = 1 2
+pull-coord1-dim          = Y Y Y         ; 3D 距离，取向无关（教程常用 N N Y，这里更稳）
+pull-coord1-init         = 6.0           ; 占位；脚本按 SMD 轨迹替换成各窗口真实距离
+pull-coord1-k            = 500           ; kJ/mol/nm^2；教程常用 1000，CG 尺度 500 已够刚
+pull-coord1-rate         = 0.0           ; 窗口内不连续拉动
+pull-nstxout             = 5000
+
+; 可选：把参考组完全冻结（教程常冻结 group1 以稳定取样）
+; freezegrps              = HEX_A
+; freezedim               = Y Y Y

@@ -1,0 +1,18 @@
+; ===== S3 路径生成：恒速拉拽（SMD），产出自组装/解离连续轨迹 =====
+include                  = md.mdp
+dt                       = 0.02
+nsteps                   = 400000         ; 8 ns 恒速拉开（1 nm/ns × 8 nm，足够覆盖接触→分离）
+
+pull                     = yes
+pull-ngroups             = 2
+pull-group1-name         = HEX_A
+pull-group2-name         = HEX_B
+
+pull-coord1-type         = umbrella
+pull-coord1-geometry     = distance
+pull-coord1-groups       = 1 2
+pull-coord1-dim          = Y Y Y
+pull-coord1-start        = yes          ; 以初始距离为约束中心
+pull-coord1-k            = 500
+pull-coord1-rate         = 0.001        ; 1 nm/ns 恒速拉开
+pull-nstxout             = 2000

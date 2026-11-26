@@ -1,0 +1,3 @@
+; martini.itp (M2 shim)
+#include "martini2.ff/martini_v2.1-dna.itp"
+#include "martini2.ff/martini_v2.0_ions.itp"

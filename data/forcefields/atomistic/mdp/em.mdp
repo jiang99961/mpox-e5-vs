@@ -1,0 +1,13 @@
+; 全原子能量最小化（通用，GROMACS 5.1+）
+integrator               = steep
+emtol                    = 1000.0
+emstep                   = 0.01
+nsteps                   = 50000
+cutoff-scheme            = Verlet
+nstlist                  = 10
+pbc                      = xyz
+coulombtype              = PME
+rcoulomb                 = 1.0
+vdwtype                  = cutoff
+rvdw                     = 1.0
+; CHARMM36 请改用 force-switch: rvdw=1.2, rvdw-switch=1.0, DispCorr=no

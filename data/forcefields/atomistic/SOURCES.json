@@ -1,0 +1,74 @@
+[
+  {
+    "id": "amber19sb",
+    "dir": "data/forcefields/atomistic/amber19sb.ff",
+    "source": "GROMACS official source tree (share/top/amber19sb.ff)",
+    "source_url": "https://gitlab.com/gromacs/gromacs/-/tree/main/share/top/amber19sb.ff",
+    "files": 25,
+    "size_kb": 533.0,
+    "license": "LGPL-2.1 (GROMACS distribution)"
+  },
+  {
+    "id": "amber14sb",
+    "dir": "data/forcefields/atomistic/amber14sb.ff",
+    "source": "GROMACS official source tree (share/top/amber14sb.ff)",
+    "source_url": "https://gitlab.com/gromacs/gromacs/-/tree/main/share/top/amber14sb.ff",
+    "files": 24,
+    "size_kb": 317.8,
+    "license": "LGPL-2.1 (GROMACS distribution)"
+  },
+  {
+    "id": "amber99sb-ildn",
+    "dir": "data/forcefields/atomistic/amber99sb-ildn.ff",
+    "source": "GROMACS official source tree (share/top/amber99sb-ildn.ff)",
+    "source_url": "https://gitlab.com/gromacs/gromacs/-/tree/main/share/top/amber99sb-ildn.ff",
+    "files": 29,
+    "size_kb": 223.1,
+    "license": "LGPL-2.1 (GROMACS distribution)"
+  },
+  {
+    "id": "oplsaa",
+    "dir": "data/forcefields/atomistic/oplsaa.ff",
+    "source": "GROMACS official source tree (share/top/oplsaa.ff)",
+    "source_url": "https://gitlab.com/gromacs/gromacs/-/tree/main/share/top/oplsaa.ff",
+    "files": 24,
+    "size_kb": 369.1,
+    "license": "LGPL-2.1 (GROMACS distribution)"
+  },
+  {
+    "id": "gromos54a7",
+    "dir": "data/forcefields/atomistic/gromos54a7.ff",
+    "source": "GROMACS official source tree (share/top/gromos54a7.ff)",
+    "source_url": "https://gitlab.com/gromacs/gromacs/-/tree/main/share/top/gromos54a7.ff",
+    "files": 21,
+    "size_kb": 463.3,
+    "license": "LGPL-2.1 (GROMACS distribution)"
+  },
+  {
+    "id": "charmm27",
+    "dir": "data/forcefields/atomistic/charmm27.ff",
+    "source": "GROMACS official source tree (share/top/charmm27.ff)",
+    "source_url": "https://gitlab.com/gromacs/gromacs/-/tree/main/share/top/charmm27.ff",
+    "files": 36,
+    "size_kb": 395.4,
+    "license": "LGPL-2.1 (GROMACS distribution)"
+  },
+  {
+    "id": "charmm36-mar2019",
+    "dir": "data/forcefields/atomistic/charmm36-mar2019.ff",
+    "source": "MacKerell lab, University of Maryland",
+    "source_url": "https://mackerell.umaryland.edu/download.php?filename=CHARMM_ff_params_files%2Fcharmm36-mar2019.ff.tgz",
+    "files": 22,
+    "size_kb": 5399.3,
+    "license": "学术使用；以 MacKerell lab 页面条款为准"
+  },
+  {
+    "id": "charmm36-feb2026",
+    "dir": "data/forcefields/atomistic/charmm36-feb2026.ff",
+    "source": "MacKerell lab, University of Maryland",
+    "source_url": "https://mackerell.umaryland.edu/download.php?filename=CHARMM_ff_params_files%2Fcharmm36-feb2026_cgenff-5.0.ff.tgz",
+    "files": 63,
+    "size_kb": 17933.2,
+    "license": "学术使用；以 MacKerell lab 页面条款为准"
+  }
+]

@@ -1,0 +1,21 @@
+; ===== S2 路径生成：恒速拉拽 dsDNA 出 ZBD 通道（SMD）=====
+; 沿用 md.mdp 的积分/温控/压力设置，仅替换 pull 块。
+; 拉拽组：group1 = HEX_A（参考，双六聚体锚定），group2 = DNA（被拉出通道）
+; 方向：仅沿 Z 轴（通道轴向，N N Y）—— 与 §0 体系总览 S2 行一致。
+include                  = md.mdp
+dt                       = 0.02
+nsteps                   = 400000          ; 8 ns 恒速拉出（1 nm/ns × 8 nm，足够 DNA 滑出通道）
+
+pull                     = yes
+pull-ngroups             = 2
+pull-group1-name         = HEX_A
+pull-group2-name         = DNA
+
+pull-coord1-type         = umbrella
+pull-coord1-geometry     = distance
+pull-coord1-groups       = 1 2
+pull-coord1-dim          = N N Y           ; 仅沿 Z 轴拉出（教程常用 Y Y Y，S2 需锁定轴向）
+pull-coord1-start        = yes             ; 以初始距离为约束中心
+pull-coord1-k            = 500             ; kJ/mol/nm^2（与 S3 一致）
+pull-coord1-rate         = 0.001           ; 1 nm/ns 恒速拉出
+pull-nstxout             = 2000
